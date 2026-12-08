@@ -10,6 +10,22 @@ toc: False
 
 ### Dissection and Analysis of a Leafblower
 
+
+<h3>Teardown Video</h3>
+
+<video controls playsinline preload="metadata"
+       style="width: 100%; height: auto; display: block; margin-bottom: 24px;">
+  <source src="{{ '/assets/videos/FMD_teardown.mp4' | relative_url }}" type="video/mp4">
+</video>
+
+<h3>Fluid Mechanical Dissection</h3>
+
+<video controls playsinline preload="metadata"
+       style="width: 100%; height: auto; display: block; margin-bottom: 24px;">
+  <source src="{{ '/assets/videos/FMD_video_final.mp4' | relative_url }}" type="video/mp4">
+</video>
+
+
 For our Fluid Mechanical Dissection, our group took apart a Toro Powerjet F700 leaf blower. Working with Lisa Chen, Karen Chen, Claire Kim, 
 and Eliza Phua, we disassembled the blower and took measurements of the critical fluid components, such as the inlet, fan, and nozzle.
 We then used these measurements to derive performance metrics like efficiency and justify the manufacturer's design choices. Claire was
