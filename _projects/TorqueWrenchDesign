@@ -1,1 +1,344 @@
-placeholder
+---
+layout: project
+title: Torque Wrench Design and Optimization
+description: Analytical design, material selection, and finite element analysis of a beam-type torque wrench.
+technologies: [MATLAB, ANSYS, Fusion 360, Granta EduPack]
+image: /assets/images/torque-wrench-cover.png
+---
+
+**MAE 3270 — Mechanical Behavior of Materials**  
+Cornell University | Fall 2026
+
+## Introduction
+
+The objective of this project was to design a non-ratcheting, horizontally indicating torque wrench with a 3/8-inch drive and a rated torque of 600 in-lbf. Unlike conventional click-type torque wrenches, beam-type torque wrenches rely on the elastic deformation of the handle to indicate the applied torque. Maximizing this deformation improves the sensitivity and readability of the instrument but introduces competing constraints on structural integrity.
+
+The design process involved analytical modeling, material selection, parametric optimization in MATLAB, CAD modeling in Fusion 360, and finite element analysis in ANSYS. The resulting design was evaluated against static strength, fracture, and fatigue requirements, alongside economic and environmental considerations.
+
+## Design Requirements
+
+The primary design objective was to maximize the elastic deflection of the wrench at its rated torque while satisfying the following constraints:
+
+| Design Parameter | Requirement |
+| :--- | :--- |
+| Rated torque | 600 in-lbf |
+| Square drive size | 3/8 in |
+| Minimum load-point deflection | 1.00 in |
+| Static strength safety factor | 2.0 |
+| Fracture safety factor | 2.0 |
+| Fatigue stress safety factor | 1.5 |
+| Fatigue life | 100,000 cycles |
+| Stress ratio | -1 (fully reversed) |
+| Assumed crack depth | 0.040 in |
+
+Material cost, weight, machinability, recyclability, and corrosion resistance were also considered throughout the design process.
+
+### Hand Calculations
+
+The analytical expressions derived in previous homework assignments
+were implemented in a MATLAB script to evaluate the baseline M42
+steel design. The results are summarized below.
+
+| Parameter | Calculated Result |
+| :--- | ---: |
+| Maximum normal stress | 35.56 ksi |
+| Load-point deflection | 0.421 in |
+| Strength safety factor | 10.41 |
+| Fracture safety factor | 1.06 |
+| Fatigue safety factor | 4.22 |
+| Weight | 1.044 lb |
+| Material cost | $6.26 |
+
+The baseline design satisfies the strength and fatigue requirements
+but fails to meet the minimum deflection of 1.00 in and fracture
+safety factor of 2.0.
+
+### Finite Element Analysis
+
+The baseline design was analyzed in ANSYS using a fixed support
+on the upper 0.4 inches of the square drive and a lateral force
+of 37.5 lbf applied at the free end of the handle, corresponding
+to a torque of 600 in-lbf.
+
+| Parameter | Analytical | FEM |
+| :--- | ---: | ---: |
+| Maximum normal stress (overall) | — | 96.16 ksi |
+| Maximum normal stress (handle) | 35.56 ksi | 34.52 ksi |
+| Load-point displacement | 0.4214 in | 0.4667 in |
+
+### Comparison and Discussion
+
+**Normal Stress**
+
+The maximum normal stress of 96.16 ksi occurred at a corner
+of the square drive root due to a localized stress concentration
+not accounted for in the analytical model. However, probing
+along the side of the handle yielded a maximum normal stress
+of 34.52 ksi, which is only 2.9% lower than the analytical
+prediction. This demonstrates good agreement between the
+analytical and FEM results for bending of the handle.
+
+**Displacement**
+
+The maximum displacement of 0.4667 in occurred at the free
+end of the wrench and was 10.7% greater than the analytical
+prediction. This discrepancy is primarily attributed to the
+different boundary conditions. The analytical model assumes
+that the handle is rigidly clamped at its base, whereas the FEM
+model constrains the square drive, allowing additional torsional
+displacement of the wrench head and drive.
+
+## Improved Design
+
+### Material Selection
+
+AISI 4340 quenched and tempered steel was selected for its 
+combination of high yield strength, fracture toughness, and 
+fatigue resistance. Its substantially greater fracture 
+toughness relative to M42 steel permits a more flexible 
+handle while satisfying the fracture requirement.
+
+Material properties were obtained from Granta EduPack. 
+Lower-bound values were selected for yield strength, 
+fracture toughness, and fatigue strength to ensure 
+conservative predictions.
+
+| Material Property | Granta Range | Selected Value |
+| :--- | :--- | :--- |
+| Young's modulus | 29–30.5 Mpsi | 29.8 Mpsi |
+| Yield strength | 217–240 ksi | 217 ksi |
+| Fracture toughness | 71.9–82.8 ksi√in | 71.9 ksi√in |
+| Fatigue strength (100,000 cycles, R = -1) | 104–129 ksi | 104 ksi |
+| Density | 0.282–0.284 lb/in³ | 0.283 lb/in³ |
+
+Young's modulus was evaluated at room temperature (73.4°F), 
+and the midpoint of the density range was used to estimate 
+the weight of the wrench.
+
+## Design Optimization
+
+A MATLAB script was developed to maximize load-point deflection 
+while satisfying the analytical strength, fracture, and fatigue 
+requirements.
+
+The handle length was varied from 12 to 24 in in increments 
+of 0.25 in, and the handle width was varied from 0.25 to 
+0.60 in in increments of 0.05 in. The handle thickness was 
+held constant at 0.50 in.
+
+Of the 392 dimensional combinations evaluated, 49 satisfied 
+all analytical beam requirements. The design producing the 
+greatest deflection was selected.
+
+| Parameter | Optimized Design |
+| :--- | ---: |
+| Handle length | 24.00 in |
+| Handle width | 0.350 in |
+| Handle thickness | 0.500 in |
+| Applied force | 25.00 lbf |
+| Maximum bending stress | 58.78 ksi |
+| Load-point deflection | 2.164 in |
+| Strength safety factor | 3.692 |
+| Fracture safety factor | 3.081 |
+| Fatigue safety factor | 1.769 |
+| Torque sensitivity | 0.003607 in/(in-lbf) |
+
+The optimized handle produces approximately 5.14 times the 
+deflection of the baseline design while satisfying all 
+analytical beam requirements.
+
+Fatigue strength was the limiting constraint on handle width. 
+Increasing the handle length improves deflection without 
+increasing the nominal bending stress at a constant applied 
+torque. Consequently, the optimal length coincides with the 
+upper bound of the parameter sweep.
+
+These calculations do not account for localized stress 
+concentrations or torsional stresses in the square drive.
+
+### CAD Model
+
+The CAD model was developed in Fusion 360 using the optimized 
+handle dimensions. The head was widened to accommodate the 
+3/8-inch square drive, and fillets were introduced at the drive 
+root and the transition between the head and handle to reduce 
+localized stress concentrations. The remainder of the handle 
+retains a uniform rectangular cross section to preserve the 
+flexibility predicted by the analytical model.
+
+<figure>
+  <img src="{{ site.baseurl }}/assets/images/torque-wrench/improved-cad.png"
+       alt="Dimensioned CAD model of improved torque wrench"
+       style="width:100%;">
+  <figcaption style="text-align:center;">
+    Dimensioned CAD model of the improved torque wrench.
+  </figcaption>
+</figure>
+
+### Finite Element Analysis
+
+The improved design was analyzed in ANSYS using a fixed 
+support on the upper 0.4 in of the square drive and a 
+lateral force of 25 lbf applied at the load point, 
+corresponding to the rated torque of 600 in-lbf.
+
+<figure>
+  <img src="{{ site.baseurl }}/assets/images/torque-wrench/improved-boundary-conditions.png"
+       alt="Applied loads and boundary conditions"
+       style="width:100%;">
+  <figcaption style="text-align:center;">
+    Applied loads and boundary conditions.
+  </figcaption>
+</figure>
+
+#### Normal Stress
+
+<figure>
+  <img src="{{ site.baseurl }}/assets/images/torque-wrench/improved-stress.png"
+       alt="Normal stress distribution"
+       style="width:100%;">
+  <figcaption style="text-align:center;">
+    Normal stress distribution at the rated torque.
+  </figcaption>
+</figure>
+
+#### Displacement
+
+<figure>
+  <img src="{{ site.baseurl }}/assets/images/torque-wrench/improved-displacement.png"
+       alt="Displacement distribution"
+       style="width:100%;">
+  <figcaption style="text-align:center;">
+    Displacement distribution at the rated torque.
+  </figcaption>
+</figure>
+
+#### Results and Discussion
+
+| Parameter | Analytical | FEM |
+| :--- | ---: | ---: |
+| Maximum normal stress | 58.78 ksi | 67.63 ksi |
+| Load-point displacement | 2.164 in | 2.1187 in |
+| Torque sensitivity (in/in-lbf) | 0.003607 | 0.003531 |
+
+The maximum normal stress predicted by FEM was 15.1% 
+greater than the analytical prediction. This difference 
+is attributed to geometric discontinuities and localized 
+stress concentrations not accounted for in the simplified 
+beam model.
+
+The maximum displacement was 2.1% lower than the analytical 
+prediction. This is likely attributable to the increased 
+stiffness of the widened head and the transition between 
+the head and handle. Nevertheless, the close agreement 
+validates the analytical model as a first-cut design tool.
+
+#### Design Verification
+
+The safety factors were recalculated using the maximum 
+normal stress obtained from FEM.
+
+| Design Criterion | Requirement | FEM-Based Result | Status |
+| :--- | ---: | ---: | :---: |
+| Load-point deflection | 1.00 in | 2.1187 in | Pass |
+| Strength safety factor | 2.00 | 3.21 | Pass |
+| Fracture safety factor | 2.00 | 2.68 | Pass |
+| Fatigue safety factor | 1.50 | 1.54 | Pass |
+
+The improved design satisfies all four requirements under 
+the adopted normal-stress-based failure criteria. Fatigue 
+remains the limiting constraint, with a safety factor of 1.54.
+
+Relative to the baseline FEM results, the improved design 
+achieves a 354% increase in deflection and a 29.7% reduction 
+in maximum normal stress. The increased sensitivity and 
+reduced peak stress demonstrate the effectiveness of the 
+material selection and geometric modifications.
+
+### Economic and Environmental Considerations
+
+The weight of the wrench was calculated using the final CAD 
+volume and the material density obtained from Granta EduPack. 
+Material cost was estimated using the midpoint of the 
+reported price range.
+
+| Parameter | Result |
+| :--- | :--- |
+| Material | AISI 4340 steel |
+| Volume | 4.407 in³ |
+| Density | 0.283 lb/in³ |
+| Weight | 1.247 lb |
+| Material price | $0.760/lb |
+| Estimated material cost | $0.95 |
+| Machining speed | 31 SFM |
+| Hot and cold formability | Excellent |
+| Freshwater corrosion resistance | Acceptable |
+| Saltwater corrosion resistance | Limited use |
+| Recyclability | Yes |
+| Functional recyclability | Yes |
+| Recycled fraction in current supply | 40% |
+
+Despite a 50% increase in load arm length, the improved 
+design weighs only 19.5% more than the analytical baseline 
+design while reducing the estimated material cost by 84.9%.
+
+The relatively low machining speed may increase manufacturing 
+time and tooling costs. However, the excellent formability 
+of 4340 steel makes forging a viable alternative for 
+large-scale production. Machining prior to heat treatment 
+could also improve manufacturability.
+
+The material is fully recyclable and has acceptable 
+freshwater corrosion resistance. A protective surface 
+finish could improve corrosion resistance and extend 
+the service life of the wrench.
+
+The estimated material cost excludes material waste, 
+machining, heat treatment, and surface finishing.
+
+## Reflection
+
+### 1. What other environmental, economic, safety, or aesthetic factors would you consider in a design that you were going to manufacture and sell?
+
+Beyond material cost, I would consider machining time, tooling 
+costs, material waste, heat treatment, and the feasibility of 
+forging the wrench at scale. I would also evaluate overload 
+behavior and whether failure would occur in a manner that 
+endangers the user. From a usability standpoint, handle 
+ergonomics, indicator readability, surface finish, and overall 
+wrench length would be important considerations. A corrosion-resistant 
+surface treatment could also extend the product's service life.
+
+### 2. What additional information, knowledge, and skills would you need to acquire to fully design, cost, and manufacture such a torque wrench?
+
+I would need a better understanding of heat treatment, forging, 
+and their effects on mechanical properties and dimensional 
+tolerances. Additionally, I would need to investigate applicable 
+torque wrench standards, calibration procedures, and acceptable 
+measurement uncertainty. A more comprehensive structural analysis 
+would also account for surface finish, residual stresses, and 
+multiaxial fatigue. Manufacturing cost estimates would require 
+knowledge of production volume, tooling, labor, and quality control.
+
+### 3. Beyond Google searching and AI queries, how would you go about acquiring the requisite knowledge and skills, and where might you find the needed information?
+
+I would consult engineering handbooks, industry standards, 
+published research, and technical documentation from material 
+and tooling suppliers. I would also seek guidance from experienced 
+machinists, metallurgists, and manufacturing engineers. Most 
+importantly, I would manufacture and experimentally test prototypes 
+to validate the analytical and numerical predictions, since 
+physical testing can reveal shortcomings in assumptions that 
+may otherwise go unnoticed.
+
+### 4. Why is lifelong learning essential for engineers? How do you envision yourself approaching continuous learning throughout your career?
+
+Engineering education provides a foundation for solving problems, 
+but it cannot prepare an engineer for every technical challenge 
+encountered throughout their career. Through my hands-on engineering 
+projects, I have found that some of the most valuable learning 
+occurs when attempting to manufacture and test a design rather 
+than simply analyzing it. Throughout my career, I intend to 
+continue developing both my theoretical understanding and practical 
+skills by pursuing challenging projects, consulting technical 
+literature, and learning from engineers with expertise beyond my own.
