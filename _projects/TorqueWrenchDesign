@@ -168,10 +168,30 @@ flexibility predicted by the analytical model.
 
 <figure>
   <img src="{{ site.baseurl }}/assets/images/torque-wrench/improved-cad.png"
-       alt="Dimensioned CAD model of improved torque wrench"
+       alt="Isometric view of the optimized torque wrench"
        style="width:100%;">
   <figcaption style="text-align:center;">
-    Dimensioned CAD model of the improved torque wrench.
+    Isometric view of the optimized torque wrench.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="{{ site.baseurl }}/assets/images/torque-wrench/cad-top.png"
+       alt="Dimensioned top view of the wrench head"
+       style="width:100%;">
+  <figcaption style="text-align:center;">
+    Dimensioned top view showing the head geometry,
+    handle width, and transition radii.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="{{ site.baseurl }}/assets/images/torque-wrench/cad-side.png"
+       alt="Dimensioned side view of the wrench head"
+       style="width:100%;">
+  <figcaption style="text-align:center;">
+    Dimensioned side view showing the handle thickness,
+    drive height, and drive root fillet radius.
   </figcaption>
 </figure>
 
