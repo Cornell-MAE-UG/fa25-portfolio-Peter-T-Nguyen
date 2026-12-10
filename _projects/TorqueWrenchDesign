@@ -5,6 +5,30 @@ description: Analytical design, material selection, and finite element analysis 
 technologies: [MATLAB, ANSYS, Fusion 360, Granta EduPack]
 image: /assets/images/torque-wrench-cover.png
 ---
+<style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.95em;
+}
+
+table th,
+table td {
+    padding: 8px 16px;
+    border: 1px solid #d1d5db;
+}
+
+table th {
+    background-color: rgba(128, 128, 128, 0.15);
+    font-weight: 600;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: rgba(128, 128, 128, 0.05);
+}
+</style>
 
 **MAE 3270 — Mechanical Behavior of Materials**  
 Cornell University | Fall 2026
