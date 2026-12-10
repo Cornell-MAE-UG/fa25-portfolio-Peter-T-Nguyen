@@ -9,56 +9,53 @@ image: /assets/images/torque-wrench-cover.png
 **MAE 3270 — Mechanical Behavior of Materials**  
 Cornell University | Fall 2026
 
+<!-- If you worked with a partner, acknowledge them here. -->
+
 ## Introduction
 
-The objective of this project was to design a non-ratcheting, horizontally indicating torque wrench with a 3/8-inch drive and a rated torque of 600 in-lbf. Unlike conventional click-type torque wrenches, beam-type torque wrenches rely on the elastic deformation of the handle to indicate the applied torque. Maximizing this deformation improves the sensitivity and readability of the instrument but introduces competing constraints on structural integrity.
+The objective of this project was to design a non-ratcheting, horizontally indicating torque wrench with a 3/8-inch drive and a rated torque of 600 in-lbf. Beam-type torque wrenches indicate torque through elastic deformation of the handle. Greater deflection improves sensitivity but must be balanced against strength, fracture, and fatigue requirements.
 
-The design process involved analytical modeling, material selection, parametric optimization in MATLAB, CAD modeling in Fusion 360, and finite element analysis in ANSYS. The resulting design was evaluated against static strength, fracture, and fatigue requirements, alongside economic and environmental considerations.
+The design was developed using analytical calculations in MATLAB, material selection in Granta EduPack, CAD modeling in Fusion 360, and finite element analysis (FEA) in ANSYS.
 
 ## Design Requirements
-
-The primary design objective was to maximize the elastic deflection of the wrench at its rated torque while satisfying the following constraints:
 
 | Design Parameter | Requirement |
 | :--- | :--- |
 | Rated torque | 600 in-lbf |
 | Square drive size | 3/8 in |
 | Minimum load-point deflection | 1.00 in |
-| Static strength safety factor | 2.0 |
-| Fracture safety factor | 2.0 |
-| Fatigue stress safety factor | 1.5 |
+| Minimum strength safety factor | 2.0 |
+| Minimum fracture safety factor | 2.0 |
+| Minimum fatigue stress safety factor | 1.5 |
 | Fatigue life | 100,000 cycles |
 | Stress ratio | -1 (fully reversed) |
 | Assumed crack depth | 0.040 in |
 
-Material cost, weight, machinability, recyclability, and corrosion resistance were also considered throughout the design process.
+Material cost, weight, machinability, recyclability, and corrosion resistance were also considered.
+
+## Baseline Design
 
 ### Hand Calculations
 
-The analytical expressions derived in previous homework assignments
-were implemented in a MATLAB script to evaluate the baseline M42
-steel design. The results are summarized below.
+The analytical expressions derived in previous homework assignments were implemented in MATLAB to evaluate the baseline M42 steel design, which has a 16-inch load arm, 0.45-inch width, and 0.50-inch thickness.
+
+[View or download the MATLAB calculation and optimization script]({{ '/assets/files/torque_wrench_design_final.m' | relative_url }}).
 
 | Parameter | Calculated Result |
 | :--- | ---: |
-| Maximum normal stress | 35.56 ksi |
-| Load-point deflection | 0.421 in |
+| Maximum normal stress (handle) | 35.56 ksi |
+| Load-point deflection | 0.4214 in |
 | Strength safety factor | 10.41 |
 | Fracture safety factor | 1.06 |
 | Fatigue safety factor | 4.22 |
-| Weight | 1.044 lb |
-| Material cost | $6.26 |
+| Estimated weight | 1.044 lb |
+| Estimated material cost | $6.26 |
 
-The baseline design satisfies the strength and fatigue requirements
-but fails to meet the minimum deflection of 1.00 in and fracture
-safety factor of 2.0.
+The baseline meets the analytical strength and fatigue requirements but fails the deflection and fracture requirements.
 
-### Finite Element Analysis
+### Finite Element Analysis and Comparison
 
-The baseline design was analyzed in ANSYS using a fixed support
-on the upper 0.4 inches of the square drive and a lateral force
-of 37.5 lbf applied at the free end of the handle, corresponding
-to a torque of 600 in-lbf.
+The upper 0.4 in of the square drive was fixed in ANSYS, and a lateral force of 37.5 lbf was applied at the end of the handle, producing a torque of 600 in-lbf.
 
 | Parameter | Analytical | FEM |
 | :--- | ---: | ---: |
@@ -66,299 +63,136 @@ to a torque of 600 in-lbf.
 | Maximum normal stress (handle) | 35.56 ksi | 34.52 ksi |
 | Load-point displacement | 0.4214 in | 0.4667 in |
 
-### Comparison and Discussion
+The maximum FEM normal stress occurred at a corner of the square drive root, where the analytical beam model does not account for localized stress concentrations. The maximum stress probed along the handle was only 2.9% lower than the analytical prediction.
 
-**Normal Stress**
-
-The maximum normal stress of 96.16 ksi occurred at a corner
-of the square drive root due to a localized stress concentration
-not accounted for in the analytical model. However, probing
-along the side of the handle yielded a maximum normal stress
-of 34.52 ksi, which is only 2.9% lower than the analytical
-prediction. This demonstrates good agreement between the
-analytical and FEM results for bending of the handle.
-
-**Displacement**
-
-The maximum displacement of 0.4667 in occurred at the free
-end of the wrench and was 10.7% greater than the analytical
-prediction. This discrepancy is primarily attributed to the
-different boundary conditions. The analytical model assumes
-that the handle is rigidly clamped at its base, whereas the FEM
-model constrains the square drive, allowing additional torsional
-displacement of the wrench head and drive.
+The FEM displacement was approximately 10.7% greater than the analytical prediction, primarily because the FEM constrains the square drive rather than the handle base, allowing additional deformation of the head and drive.
 
 ## Improved Design
 
 ### Material Selection
 
-AISI 4340 quenched and tempered steel was selected for its 
-combination of high yield strength, fracture toughness, and 
-fatigue resistance. Its substantially greater fracture 
-toughness relative to M42 steel permits a more flexible 
-handle while satisfying the fracture requirement.
-
-Material properties were obtained from Granta EduPack. 
-Lower-bound values were selected for yield strength, 
-fracture toughness, and fatigue strength to ensure 
-conservative predictions.
+AISI 4340 quenched and tempered steel was selected for its high yield strength, fracture toughness, and fatigue resistance. Its greater fracture toughness than M42 steel allows a more flexible handle. Material properties were obtained from Granta EduPack, using lower-bound strength and toughness values, room-temperature Young's modulus, and midpoint density.
 
 | Material Property | Granta Range | Selected Value |
-| :--- | :--- | :--- |
+| :--- | :--- | ---: |
 | Young's modulus | 29–30.5 Mpsi | 29.8 Mpsi |
 | Yield strength | 217–240 ksi | 217 ksi |
-| Fracture toughness | 71.9–82.8 ksi√in | 71.9 ksi√in |
+| Fracture toughness | 71.9–82.8 ksi·√in | 71.9 ksi·√in |
 | Fatigue strength (100,000 cycles, R = -1) | 104–129 ksi | 104 ksi |
 | Density | 0.282–0.284 lb/in³ | 0.283 lb/in³ |
 
-Young's modulus was evaluated at room temperature (73.4°F), 
-and the midpoint of the density range was used to estimate 
-the weight of the wrench.
+### Design Optimization
 
-## Design Optimization
-
-A MATLAB script was developed to maximize load-point deflection 
-while satisfying the analytical strength, fracture, and fatigue 
-requirements.
-
-The handle length was varied from 12 to 24 in in increments 
-of 0.25 in, and the handle width was varied from 0.25 to 
-0.60 in in increments of 0.05 in. The handle thickness was 
-held constant at 0.50 in.
-
-Of the 392 dimensional combinations evaluated, 49 satisfied 
-all analytical beam requirements. The design producing the 
-greatest deflection was selected.
+The MATLAB script swept load arm lengths from 12 to 24 in in 0.25-inch increments and handle widths from 0.25 to 0.60 in in 0.05-inch increments, with a fixed thickness of 0.50 in. Of the 392 combinations evaluated, 49 met all analytical beam requirements. The feasible design with the greatest deflection was selected.
 
 | Parameter | Optimized Design |
 | :--- | ---: |
-| Handle length | 24.00 in |
+| Load arm length | 24.00 in |
 | Handle width | 0.350 in |
 | Handle thickness | 0.500 in |
 | Applied force | 25.00 lbf |
 | Maximum bending stress | 58.78 ksi |
 | Load-point deflection | 2.164 in |
-| Strength safety factor | 3.692 |
-| Fracture safety factor | 3.081 |
-| Fatigue safety factor | 1.769 |
-| Torque sensitivity | 0.003607 in/(in-lbf) |
+| Strength safety factor | 3.69 |
+| Fracture safety factor | 3.08 |
+| Fatigue safety factor | 1.77 |
 
-The optimized handle produces approximately 5.14 times the 
-deflection of the baseline design while satisfying all 
-analytical beam requirements.
-
-Fatigue strength was the limiting constraint on handle width. 
-Increasing the handle length improves deflection without 
-increasing the nominal bending stress at a constant applied 
-torque. Consequently, the optimal length coincides with the 
-upper bound of the parameter sweep.
-
-These calculations do not account for localized stress 
-concentrations or torsional stresses in the square drive.
+Fatigue strength governs the minimum allowable handle width. Increasing the load arm improves deflection without increasing nominal bending stress at constant torque, so the selected length lies at the upper bound of the sweep. These calculations exclude drive torsion and local stress concentrations.
 
 ### CAD Model
 
-The CAD model was developed in Fusion 360 using the optimized 
-handle dimensions. The head was widened to accommodate the 
-3/8-inch square drive, and fillets were introduced at the drive 
-root and the transition between the head and handle to reduce 
-localized stress concentrations. The remainder of the handle 
-retains a uniform rectangular cross section to preserve the 
-flexibility predicted by the analytical model.
+The head was widened to accommodate the 3/8-inch square drive. Fillets at the drive root and head-to-handle transition were added to reduce stress concentrations, while the uniform handle cross section was retained to preserve flexibility. The load arm measures 24 in from the drive center to the load point.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/torque-wrench/improved-cad.png"
-       alt="Isometric view of the optimized torque wrench"
-       style="width:100%;">
-  <figcaption style="text-align:center;">
-    Isometric view of the optimized torque wrench.
-  </figcaption>
+  <img src="{{ '/assets/images/torque-wrench/improved-cad.png' | relative_url }}" alt="Isometric view of the optimized torque wrench" style="width:100%;">
+  <figcaption style="text-align:center;">Isometric view of the optimized wrench.</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/torque-wrench/cad-top.png"
-       alt="Dimensioned top view of the wrench head"
-       style="width:100%;">
-  <figcaption style="text-align:center;">
-    Dimensioned top view showing the head geometry,
-    handle width, and transition radii.
-  </figcaption>
+  <img src="{{ '/assets/images/torque-wrench/cad-top.png' | relative_url }}" alt="Dimensioned top view of the wrench head" style="width:100%;">
+  <figcaption style="text-align:center;">Top view showing the head dimensions, handle width, and transition radii.</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/torque-wrench/cad-side.png"
-       alt="Dimensioned side view of the wrench head"
-       style="width:100%;">
-  <figcaption style="text-align:center;">
-    Dimensioned side view showing the handle thickness,
-    drive height, and drive root fillet radius.
-  </figcaption>
+  <img src="{{ '/assets/images/torque-wrench/cad-side.png' | relative_url }}" alt="Dimensioned side view of the wrench head" style="width:100%;">
+  <figcaption style="text-align:center;">Side view showing the handle thickness, drive height, and root fillet radius.</figcaption>
 </figure>
 
 ### Finite Element Analysis
 
-The improved design was analyzed in ANSYS using a fixed 
-support on the upper 0.4 in of the square drive and a 
-lateral force of 25 lbf applied at the load point, 
-corresponding to the rated torque of 600 in-lbf.
+The upper 0.4 in of the square drive was fixed, and a lateral force of 25 lbf was applied at the load point, corresponding to the rated torque of 600 in-lbf.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/torque-wrench/improved-boundary-conditions.png"
-       alt="Applied loads and boundary conditions"
-       style="width:100%;">
-  <figcaption style="text-align:center;">
-    Applied loads and boundary conditions.
-  </figcaption>
+  <img src="{{ '/assets/images/torque-wrench/improved-boundary-conditions.png' | relative_url }}" alt="ANSYS loads and boundary conditions" style="width:100%;">
+  <figcaption style="text-align:center;">Applied force and fixed support.</figcaption>
 </figure>
 
-#### Normal Stress
-
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/torque-wrench/improved-stress.png"
-       alt="Normal stress distribution"
-       style="width:100%;">
-  <figcaption style="text-align:center;">
-    Normal stress distribution at the rated torque.
-  </figcaption>
+  <img src="{{ '/assets/images/torque-wrench/improved-stress.png' | relative_url }}" alt="ANSYS normal stress contour" style="width:100%;">
+  <figcaption style="text-align:center;">Normal stress distribution at rated torque.</figcaption>
 </figure>
 
-#### Displacement
-
 <figure>
-  <img src="{{ site.baseurl }}/assets/images/torque-wrench/improved-displacement.png"
-       alt="Displacement distribution"
-       style="width:100%;">
-  <figcaption style="text-align:center;">
-    Displacement distribution at the rated torque.
-  </figcaption>
+  <img src="{{ '/assets/images/torque-wrench/improved-displacement.png' | relative_url }}" alt="ANSYS displacement contour" style="width:100%;">
+  <figcaption style="text-align:center;">Displacement distribution at rated torque.</figcaption>
 </figure>
 
 #### Results and Discussion
 
 | Parameter | Analytical | FEM |
 | :--- | ---: | ---: |
-| Maximum normal stress | 58.78 ksi | 67.63 ksi |
+| Maximum normal stress | 58.78 ksi (handle) | 67.63 ksi (overall) |
 | Load-point displacement | 2.164 in | 2.1187 in |
-| Torque sensitivity (in/in-lbf) | 0.003607 | 0.003531 |
+| Torque sensitivity (in/(in-lbf)) | 0.003607 | 0.003531 |
 
-The maximum normal stress predicted by FEM was 15.1% 
-greater than the analytical prediction. This difference 
-is attributed to geometric discontinuities and localized 
-stress concentrations not accounted for in the simplified 
-beam model.
-
-The maximum displacement was 2.1% lower than the analytical 
-prediction. This is likely attributable to the increased 
-stiffness of the widened head and the transition between 
-the head and handle. Nevertheless, the close agreement 
-validates the analytical model as a first-cut design tool.
+The maximum FEM normal stress was 15.1% greater than the nominal analytical bending stress, consistent with the localized stress concentrations omitted from the beam model. The FEM displacement was 2.1% lower, likely due to the increased stiffness of the widened head and transition.
 
 #### Design Verification
 
-The safety factors were recalculated using the maximum 
-normal stress obtained from FEM.
+Safety factors were recalculated using the maximum FEM normal stress and the same simplified failure criteria as the analytical model.
 
-| Design Criterion | Requirement | FEM-Based Result | Status |
+| Design Criterion | Minimum Required | FEM-Based Result | Status |
 | :--- | ---: | ---: | :---: |
 | Load-point deflection | 1.00 in | 2.1187 in | Pass |
 | Strength safety factor | 2.00 | 3.21 | Pass |
 | Fracture safety factor | 2.00 | 2.68 | Pass |
 | Fatigue safety factor | 1.50 | 1.54 | Pass |
 
-The improved design satisfies all four requirements under 
-the adopted normal-stress-based failure criteria. Fatigue 
-remains the limiting constraint, with a safety factor of 1.54.
-
-Relative to the baseline FEM results, the improved design 
-achieves a 354% increase in deflection and a 29.7% reduction 
-in maximum normal stress. The increased sensitivity and 
-reduced peak stress demonstrate the effectiveness of the 
-material selection and geometric modifications.
+The improved design meets the adopted normal-stress-based criteria, with fatigue remaining the limiting constraint. Compared with the baseline FEM results, deflection increased by 354% and peak normal stress decreased by 29.7%. A complete verification would also require multiaxial yield and fatigue assessments of the square drive and a local fracture analysis.
 
 ### Economic and Environmental Considerations
 
-The weight of the wrench was calculated using the final CAD 
-volume and the material density obtained from Granta EduPack. 
-Material cost was estimated using the midpoint of the 
-reported price range.
+Weight was calculated from the final CAD volume and Granta density. Net material cost was estimated using the midpoint of the Granta price range.
 
 | Parameter | Result |
 | :--- | :--- |
-| Material | AISI 4340 steel |
-| Volume | 4.407 in³ |
-| Density | 0.283 lb/in³ |
+| CAD volume | 4.407 in³ |
 | Weight | 1.247 lb |
 | Material price | $0.760/lb |
 | Estimated material cost | $0.95 |
-| Machining speed | 31 SFM |
+| Machining speed (Granta) | 31 SFM |
 | Hot and cold formability | Excellent |
 | Freshwater corrosion resistance | Acceptable |
 | Saltwater corrosion resistance | Limited use |
 | Recyclability | Yes |
-| Functional recyclability | Yes |
 | Recycled fraction in current supply | 40% |
 
-Despite a 50% increase in load arm length, the improved 
-design weighs only 19.5% more than the analytical baseline 
-design while reducing the estimated material cost by 84.9%.
-
-The relatively low machining speed may increase manufacturing 
-time and tooling costs. However, the excellent formability 
-of 4340 steel makes forging a viable alternative for 
-large-scale production. Machining prior to heat treatment 
-could also improve manufacturability.
-
-The material is fully recyclable and has acceptable 
-freshwater corrosion resistance. A protective surface 
-finish could improve corrosion resistance and extend 
-the service life of the wrench.
-
-The estimated material cost excludes material waste, 
-machining, heat treatment, and surface finishing.
+Relative to the analytical baseline estimate, weight increased by 19.5%, while estimated net material cost decreased by 84.9%. The low machining speed may increase production time, but forging or machining prior to heat treatment could improve manufacturability. A protective finish could extend service life in corrosive environments. The cost estimate excludes stock waste, machining, heat treatment, and finishing.
 
 ## Reflection
 
-### 1. What other environmental, economic, safety, or aesthetic factors would you consider in a design that you were going to manufacture and sell?
+### 1. What other environmental, economic, safety, or aesthetic factors would you consider?
 
-Beyond material cost, I would consider machining time, tooling 
-costs, material waste, heat treatment, and the feasibility of 
-forging the wrench at scale. I would also evaluate overload 
-behavior and whether failure would occur in a manner that 
-endangers the user. From a usability standpoint, handle 
-ergonomics, indicator readability, surface finish, and overall 
-wrench length would be important considerations. A corrosion-resistant 
-surface treatment could also extend the product's service life.
+I would consider manufacturing costs, material waste, overload behavior, and the consequences of failure. Handle ergonomics, overall length, indicator readability, and a durable surface finish would also influence usability and service life.
 
-### 2. What additional information, knowledge, and skills would you need to acquire to fully design, cost, and manufacture such a torque wrench?
+### 2. What additional information, knowledge, and skills would you need?
 
-I would need a better understanding of heat treatment, forging, 
-and their effects on mechanical properties and dimensional 
-tolerances. Additionally, I would need to investigate applicable 
-torque wrench standards, calibration procedures, and acceptable 
-measurement uncertainty. A more comprehensive structural analysis 
-would also account for surface finish, residual stresses, and 
-multiaxial fatigue. Manufacturing cost estimates would require 
-knowledge of production volume, tooling, labor, and quality control.
+I would need to investigate heat treatment, forging, applicable torque wrench standards, calibration, and measurement uncertainty. Further structural analysis would account for surface finish, residual stresses, and multiaxial fatigue. Production cost estimates would also require information on tooling, labor, and quality control.
 
-### 3. Beyond Google searching and AI queries, how would you go about acquiring the requisite knowledge and skills, and where might you find the needed information?
+### 3. How would you acquire the requisite knowledge and skills beyond Google searching and AI queries?
 
-I would consult engineering handbooks, industry standards, 
-published research, and technical documentation from material 
-and tooling suppliers. I would also seek guidance from experienced 
-machinists, metallurgists, and manufacturing engineers. Most 
-importantly, I would manufacture and experimentally test prototypes 
-to validate the analytical and numerical predictions, since 
-physical testing can reveal shortcomings in assumptions that 
-may otherwise go unnoticed.
+I would consult engineering handbooks, industry standards, published research, and supplier documentation, while seeking advice from experienced machinists, metallurgists, and manufacturing engineers. I would also manufacture and test prototypes to evaluate the assumptions and predictions of my models.
 
-### 4. Why is lifelong learning essential for engineers? How do you envision yourself approaching continuous learning throughout your career?
+### 4. Why is lifelong learning essential for engineers, and how would you approach it?
 
-Engineering education provides a foundation for solving problems, 
-but it cannot prepare an engineer for every technical challenge 
-encountered throughout their career. Through my hands-on engineering 
-projects, I have found that some of the most valuable learning 
-occurs when attempting to manufacture and test a design rather 
-than simply analyzing it. Throughout my career, I intend to 
-continue developing both my theoretical understanding and practical 
-skills by pursuing challenging projects, consulting technical 
-literature, and learning from engineers with expertise beyond my own.
+Engineering projects regularly demand knowledge beyond what is taught in formal education. In my experience, manufacturing and testing designs often reveal shortcomings that are not apparent during analysis. I intend to continue learning through challenging projects, technical literature, experimentation, and collaboration with engineers from other disciplines.
