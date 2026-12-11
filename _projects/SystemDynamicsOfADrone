@@ -1,0 +1,17 @@
+---
+layout: project
+title: System Dynamics of a Drone
+description: Brief description of the project.
+technologies: [MATLAB]
+image: /assets/images/project-cover.png
+---
+
+<iframe
+    src="{{ '/assets/pdfs/LinearizedQuadcopterDynamics.pdf' | relative_url }}"
+    width="100%"
+    height="1000px"
+    style="border: none;"
+    title="Project Report">
+</iframe>
+
+[Download PDF]({{ '/assets/pdfs/LinearizedQuadcopterDynamics.pdf' | relative_url }})
